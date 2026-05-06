@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-blue: #3B82F6;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply antialiased;
+  }
+}
+
+@layer components {
+  .gemini-border-container {
+    @apply relative rounded-[24px] bg-white overflow-hidden;
+  }
+
+  .gemini-border-gradient {
+    @apply absolute inset-0 pointer-events-none;
+    padding: 3px;
+    mask: 
+      linear-gradient(#fff 0 0) content-box, 
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    z-index: 20;
+    overflow: hidden;
+  }
+
+  .gemini-border-gradient::before {
+    content: "";
+    @apply absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%];
+    background: conic-gradient(
+      from 0deg,
+      transparent 0%,
+      #FEE600 15%,
+      #3B82F6 40%,
+      transparent 60%,
+      transparent 100%
+    );
+    animation: rotate-gradient 6s linear infinite;
+    filter: blur(40px);
+    opacity: 0.4;
+    z-index: -1;
+  }
+
+  .gemini-border-gradient::after {
+    content: "";
+    @apply absolute inset-0;
+    padding: 2px;
+    mask: 
+      linear-gradient(#fff 0 0) content-box, 
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0%,
+      #FEE600 5%,
+      #3B82F6 10%,
+      transparent 15%,
+      transparent 100%
+    );
+    animation: rotate-gradient 6s linear infinite;
+    filter: blur(1px);
+  }
+
+  @keyframes rotate-gradient {
+    from {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+      transform: translate(-50%, -50%) rotate(360deg);
+    }
+  }
+}
